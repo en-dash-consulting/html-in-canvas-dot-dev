@@ -21,4 +21,12 @@ The demos on this site call the raw API. These projects wrap it for a renderer o
 - **[Underglass](https://github.com/RaananW/underglass)**: React and Vue adapters (`@underglass/react`, `@underglass/vue`) that present an app's own UI through WebGPU. Layers move, fade and run WGSL effects while clicks, focus and typing still reach the original controls; without the API the app runs as ordinary DOM. Its experimental companion, **Strata** (`@underglass/ui`), is a 3D design language and component library: tokens, CSS and components for DOM, React, Vue and Astro, drawn through the GPU when Underglass is on. See the [live gallery](https://underglass.dev/).
 - **[CanvasUI](https://canvasui.dev/)**: an open-source library of UI components built on HTML-in-Canvas.
 
+## Polyfills
+
+These provide the API itself in browsers that don't implement it yet, so a page written against it runs there too. They take different approaches and cover different parts of the proposal: check each one's docs for the browsers and features it supports.
+
+- **[@giuseppe-scotto-lavina/html-in-canvas-polyfill](https://github.com/GiuseppeScottoLavina/html-in-canvas-polyfill)**: live, interactive HTML in Canvas 2D, WebGL and WebGPU on Safari and Firefox; it steps aside where the browser implements the API. It runs the official WPT HTML-in-Canvas tests against Chrome's own implementation and publishes the results in its [conformance report](https://github.com/GiuseppeScottoLavina/html-in-canvas-polyfill/blob/main/docs/CONFORMANCE.md).
+- **[@underglass/html-in-canvas-polyfill](https://github.com/RaananW/html-in-canvas-polyfill)**: an engine-agnostic polyfill for Chromium, WebKit and Firefox, checked against native Chromium; [Underglass](https://github.com/RaananW/underglass) runs through it.
+- **[html-in-canvas-polyfill](https://github.com/samdenty/html-in-canvas-polyfill)**: a lightweight polyfill based on [repalash/three-html-render](https://github.com/repalash/three-html-render).
+
 Built something on the API? Open a pull request that adds it here.
